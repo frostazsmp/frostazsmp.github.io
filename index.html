@@ -32,7 +32,7 @@ footer{color:var(--mute);font-size:.85rem;border-top:1px solid var(--line);paddi
 </style>
 <div class="wrap">
 <div class="top" id="top"><a class="brand" href="#top"><img class="lg" alt="Logo FrostazSMP"><span>FROSTAZ <b>SMP</b></span></a><button type="button" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Menu">☰</button>
-<div id="menu" hidden><a href="#top">Beranda</a><a href="#shop" data-cmd="rank">Web Store</a><a href="#status">Status Server</a><a href="#konsol">Konsol</a><a href="#game" data-cmd="robot lari">Game</a></div></div>
+<div id="menu" hidden><a href="#top">Beranda</a><a href="#shop" data-cmd="rank">Web Store</a><a href="#status">Status Server</a><a href="#game" data-cmd="robot lari">Game</a></div></div>
 <header class="hero">
  <div><p class="mute">Server Minecraft Java &amp; Bedrock</p><h1>Bangun duniamu di <span>FrostazSMP</span></h1>
  <p class="mute">Survival bareng temen, klaim lahan, dan event mingguan. Salin alamat server, terus langsung gabung.</p>
@@ -201,4 +201,4 @@ const r=D[sel];last='Halo admin FrostazSMP, saya mau beli rank '+r[0]+' ('+r[1]+
 const url='https://wa.me/6283130768804?text='+encodeURIComponent(msg);window.open(url,'_blank');
 return cp(msg).then(ok=>seq(['<i class="tp">&gt;&gt;&gt;</i> order.send(admin)','<i class="tg">[ ok ] membuka WhatsApp admin...</i>','<a href="'+url+'" target="_blank" rel="noopener">[ klik di sini kalau WhatsApp belum kebuka ]</a>','<div class="msg">'+e(msg)+'</div>',ok?'<i class="tc"># pesanan juga disalin ke clipboard</i>':'','<i class="tc"># ketik rank buat beli lagi</i>'],()=>setMode('sh')))}}
 const panel=$('tm-game');
-function game(o){panel.hidd
+function game(o){panel.hidden=!o;if(o)inp.blur();else o
