@@ -1,8 +1,6 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}</style></head><body>
-<title>Server FrostazSMP</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;800&family=DM+Sans:wght@400;500;700&display=swap">
-<style>
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>
+body{margin:0}[hidden]{display:none!important}
+
 /* satu tema gelap; hero dua kolom: teks + panggung robot */
 :root{color-scheme:dark;--bg:#101a14;--panel:#1a2a1f;--line:#35503b;--fg:#eef1fb;--mute:#9ca8cc;--accent:#8fd65a;--eye:#5ee7ff}
 html{scroll-behavior:smooth}
@@ -29,7 +27,135 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--eye);outline-offset
 footer{color:var(--mute);font-size:.85rem;border-top:1px solid var(--line);padding-top:20px}
 @media(max-width:720px){.hero,.grid{grid-template-columns:1fr}#stage{height:340px;order:-1}nav a{margin:0 14px 0 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
+
+
+.tm{background:#0b120d;border:1px solid var(--line);border-radius:10px;overflow:hidden;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#d6e6d6}
+.tm .bar{display:flex;align-items:center;gap:6px;padding:8px 12px;background:#16241a;border-bottom:1px solid var(--line);color:var(--mute);font-size:12px}
+.tm .bar i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.tm .out{height:min(58vh,420px);overflow:auto;padding:12px;white-space:pre-wrap;word-break:break-word}
+.tm .in{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);padding:8px 12px}
+.tm .in label{color:var(--accent);white-space:nowrap}
+.tm input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#fff;font:inherit;font-size:16px;caret-color:var(--accent)}
+.tm .go{background:var(--accent);color:#0b120d;border:0;border-radius:6px;padding:6px 12px;font:inherit;font-weight:700;cursor:pointer}
+.tm .ch{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 10px}
+.tm .ch button{font:inherit;background:#16241a;color:var(--accent);border:1px solid var(--line);border-radius:6px;padding:4px 10px;cursor:pointer}
+#tm-game{padding:12px}#tm-game[hidden]+.out{display:block}#tm-game:not([hidden])~.out,#tm-game:not([hidden])~.in,#tm-game:not([hidden])~.ch{display:none}
+.gm-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px}.gm-top button{font:inherit;background:#16241a;color:var(--accent);border:1px solid var(--line);border-radius:6px;padding:8px 12px;cursor:pointer}
+.gm-tip{color:var(--mute);margin:10px 0 0}
+.tm i{font-style:normal}.tp{color:var(--accent)}.tb{color:#66d9ef}.ts{color:#e6db74}.tn{color:#ae81ff}.tk{color:#66d9ef}.tx{color:#f92672}.tc{color:#75715e}.tg{color:#8fd65a}
+.tm a{color:var(--accent);text-decoration:underline}
+.tm .msg{border-left:3px solid var(--accent);padding:4px 10px;margin:4px 0;color:#fff}
+
+
+html{scroll-padding-top:66px}
+.top{position:sticky;top:max(8px,env(safe-area-inset-top,0px));z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 6px 4px 10px;border:1px solid var(--line);border-radius:99px;background:rgba(21,35,26,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--fg);text-decoration:none;font:800 1.05rem Sora,system-ui,sans-serif}.brand b{color:var(--accent)}
+.lg{width:48px;height:48px;object-fit:contain}
+.top .brand{gap:8px;font-size:.9rem}.top .lg{width:30px;height:30px}
+#burger{width:32px;height:32px;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--fg);font-size:1rem;cursor:pointer}
+#menu{position:absolute;right:0;top:calc(100% + 8px);min-width:220px;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:8px}
+#menu a{color:var(--fg);text-decoration:none;padding:10px 14px;border-radius:10px}#menu a:hover{background:var(--line)}
+.help{background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:28px 22px;margin-block:16px 24px}.help h2{margin-bottom:8px}
+.acts{display:flex;flex-wrap:wrap;gap:12px}.acts a{flex:1 1 150px;text-align:center;padding:12px 18px;border-radius:99px;border:1px solid var(--line);color:var(--fg);text-decoration:none;font-weight:700}.acts a.utama{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+footer.site{background:#15231a;border-top:1px solid var(--line);padding:24px 0;font-size:1rem}
+footer.site p{color:#c5d0c8;max-width:52ch}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:640px;margin-block:28px}
+.cols h3{font-size:.85rem;letter-spacing:.12em;color:var(--mute);margin:0 0 8px}
+.cols a,.cols span{display:block;padding-block:8px;color:#dbe4de;text-decoration:none}.cols span{color:var(--mute)}.cols a:hover{color:var(--accent)}
+footer.site .hak{border-top:1px solid var(--line);padding-top:20px;margin:0 auto;max-width:none;text-align:center;color:var(--mute);font-size:.85rem}
+@media(orientation:landscape) and (max-height:500px){#stage{top:80px;height:70vh}}
+
+
+#gc{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel);cursor:pointer;touch-action:manipulation}
+.pad{display:flex;gap:10px;margin-top:12px}
+.pad button{flex:1;padding:18px 0;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:14px;font:700 1rem 'DM Sans',sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
+.pad button:active{background:var(--line)}
+
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stats .card{padding:16px;min-width:0}.stats h3{margin:4px 0 0;overflow-wrap:anywhere}
+.rank{display:flex;flex-direction:column;gap:10px;min-width:0}.rank h3,.rank p{margin:0}.rank ul{margin:0;padding-left:18px;flex:1}.price{font-size:1.5rem;color:var(--accent)}
+#links a,#links span{border:1px solid var(--line);border-radius:99px;padding:8px 18px;color:var(--fg)}
+#order{overflow-wrap:anywhere}nav a{display:inline-block}
+@media(max-width:720px){.stats{grid-template-columns:1fr}}
+
+
+.sc{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.hero>div{min-width:0}
+.sc .row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.sc .pill{border:1px solid var(--line);border-radius:99px;padding:4px 14px;font-size:.9rem}
+.sc .ip{font-size:clamp(1.25rem,5.5vw,1.7rem);overflow-wrap:anywhere}
+.sc .btn{background:var(--accent);color:var(--bg)}
+.sc .tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border-block:1px solid var(--line);padding-block:14px}
+.sc .tri b{display:block;font-size:1.15rem;overflow-wrap:anywhere}.sc .tri>div>span,.sc #pl>span{display:block;font-size:.8rem;color:var(--mute)}
+.sc #pl{background:none;border:0;padding:0;color:inherit;font:inherit;text-align:left;cursor:pointer;min-width:0}
+.sc .tri b>span{font-size:1.4rem}.sc .tri b small{font-size:.8rem;color:var(--mute);font-weight:400}
+.sc em{font-style:normal;display:inline-block}.sc #pl[aria-expanded=true] em{transform:rotate(180deg)}
+#list{border:1px solid var(--line);border-radius:14px;padding:12px}
+#list ul{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:240px;overflow:auto}
+#list li{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:6px 8px;font:.85rem ui-monospace,monospace;overflow-wrap:anywhere}
+#list li.info{grid-column:1/-1;border:0;color:var(--mute)}
+#tutup{background:none;border:0;color:var(--mute);cursor:pointer;font-size:1rem}
+.sc .order{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px 14px;color:var(--fg);text-decoration:none}
+.sc .order b{color:var(--accent)}.sc .order span:last-child{margin-left:auto}
+.sc .live{color:var(--accent);border:1px solid var(--line);border-radius:99px;padding:2px 8px;margin-left:6px;animation:kedip 1.4s infinite}
+@keyframes kedip{50%{opacity:.35}}
+.roll{font-variant-numeric:tabular-nums;text-align:center;display:inline-flex;line-height:1.3em;height:1.3em;overflow:hidden;vertical-align:bottom;white-space:pre}
+.roll i{font-style:normal;display:block}
+@media(prefers-reduced-motion:reduce){.sc .live{animation:none}}
+.dot::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:7px;vertical-align:2px;background:#8a948d}
+.dot.on::before{background:#3dff6e;box-shadow:0 0 4px 1px rgba(61,255,110,.8);animation:nyala 1.6s ease-in-out infinite}
+.dot.off::before{background:#ff3b3b;box-shadow:0 0 4px 1px rgba(255,59,59,.8);animation:nyala 1.6s ease-in-out infinite}
+@keyframes nyala{50%{filter:brightness(.65)}}
+@media(prefers-reduced-motion:reduce){.dot::before{animation:none!important}}
+.sc .adm{color:var(--mute);font-size:.8rem;text-align:center}
+
+
+/* penyesuaian layar: HP, tablet, laptop, monitor */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.grid,.hero>*{min-width:0}
+nav{align-items:center}nav a{padding-block:8px}
+#gc,.pad{max-width:max(320px,calc((100vh - 150px)*16/9));margin-inline:auto}
+@media(min-width:1500px){.wrap{max-width:1240px}#stage{height:540px}}
+@media(max-width:860px){
+ .hero{grid-template-columns:minmax(0,1fr);padding-block:16px;gap:8px}
+ #stage{order:-1;height:clamp(200px,34vh,340px)}
+ section{padding-block:28px}
+}
+@media(max-width:480px){
+ .wrap{padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px))}
+ nav{flex-direction:column;align-items:flex-start;gap:2px}
+ nav>div:last-child{display:flex;width:100%;justify-content:space-between}nav a{margin:0}
+ .sc{padding:14px;border-radius:18px}
+ .sc .row>.btn{width:100%}
+ #list ul{grid-template-columns:minmax(0,1fr)}
+ .tm{font-size:12px}
+}
+/* HP dimiringkan */
+@media(orientation:landscape) and (max-height:500px){
+ .hero{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:start}
+ #stage{order:0;height:80vh;position:sticky;top:8px}
+ h1{font-size:2rem}
+ .tm .out{height:55vh}
+}
+
+
+/* ukuran tulisan dibuat lebih kecil supaya seimbang dengan menu atas */
+body{font-size:14px}
+h1{font-size:clamp(1.55rem,4vw,2.6rem);margin-bottom:10px}
+h2{font-size:1.2rem;margin-bottom:12px}
+.sc .ip{font-size:1.1rem}
+.sc .tri b,.sc .tri b>span{font-size:1.05rem}
+.btn,.sc .btn{font-size:.9rem;padding:9px 18px}
+.acts a{padding:9px 14px}
+footer.site{font-size:.9rem}footer.site .brand{font-size:.95rem}footer.site .lg{width:36px;height:36px}
+footer.site .hak,.cols h3{font-size:.75rem}
+
 </style>
+</head><body>
+<title>Server FrostazSMP</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;800&family=DM+Sans:wght@400;500;700&display=swap">
+
 <div class="wrap">
 <div class="top" id="top"><a class="brand" href="#top"><img class="lg" alt="Logo FrostazSMP"><span>FROSTAZ <b>SMP</b></span></a><button type="button" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Menu">☰</button>
 <div id="menu" hidden><a href="#top">Beranda</a><a href="#shop" data-cmd="rank">Web Store</a><a href="#status">Status Server</a><a href="#game" data-cmd="robot lari">Game</a></div></div>
@@ -52,24 +178,7 @@ footer{color:var(--mute);font-size:.85rem;border-top:1px solid var(--line);paddi
  <div id="stage" aria-label="Robot 3D yang mengikuti kursor"></div>
 </header>
 <section id="shop"><h2>Terminal Info</h2><p class="mute">Info server, enchant, dan beli rank lewat terminal. Ketik <b>help</b> buat lihat perintah.</p>
-<style>
-.tm{background:#0b120d;border:1px solid var(--line);border-radius:10px;overflow:hidden;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#d6e6d6}
-.tm .bar{display:flex;align-items:center;gap:6px;padding:8px 12px;background:#16241a;border-bottom:1px solid var(--line);color:var(--mute);font-size:12px}
-.tm .bar i{width:10px;height:10px;border-radius:50%;display:inline-block}
-.tm .out{height:min(58vh,420px);overflow:auto;padding:12px;white-space:pre-wrap;word-break:break-word}
-.tm .in{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);padding:8px 12px}
-.tm .in label{color:var(--accent);white-space:nowrap}
-.tm input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#fff;font:inherit;font-size:16px;caret-color:var(--accent)}
-.tm .go{background:var(--accent);color:#0b120d;border:0;border-radius:6px;padding:6px 12px;font:inherit;font-weight:700;cursor:pointer}
-.tm .ch{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 10px}
-.tm .ch button{font:inherit;background:#16241a;color:var(--accent);border:1px solid var(--line);border-radius:6px;padding:4px 10px;cursor:pointer}
-#tm-game{padding:12px}#tm-game[hidden]+.out{display:block}#tm-game:not([hidden])~.out,#tm-game:not([hidden])~.in,#tm-game:not([hidden])~.ch{display:none}
-.gm-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px}.gm-top button{font:inherit;background:#16241a;color:var(--accent);border:1px solid var(--line);border-radius:6px;padding:8px 12px;cursor:pointer}
-.gm-tip{color:var(--mute);margin:10px 0 0}
-.tm i{font-style:normal}.tp{color:var(--accent)}.tb{color:#66d9ef}.ts{color:#e6db74}.tn{color:#ae81ff}.tk{color:#66d9ef}.tx{color:#f92672}.tc{color:#75715e}.tg{color:#8fd65a}
-.tm a{color:var(--accent);text-decoration:underline}
-.tm .msg{border-left:3px solid var(--accent);padding:4px 10px;margin:4px 0;color:#fff}
-</style>
+
 <div class="tm"><div class="bar"><i style="background:#f55"></i><i style="background:#fb3"></i><i style="background:#5c5"></i><span>frostaz@smp</span></div>
 <div id="tm-game" hidden>
 <div class="gm-top"><button type="button" id="snd" aria-pressed="true">🔊 Suara nyala</button><button type="button" id="gm-x">✕ tutup game</button></div>
@@ -130,75 +239,4 @@ Immortal|Fabled|4|Chance armor tidak kena durability damage
 Reflect|Unique|5|Serap damage musuh lalu pantulkan balik
 Molten|Unique|4|Chance membakar penyerang
 Frozen|Elite|3|Penyerang jadi lambat saat kamu bertahan
-Poisoned|Elite|4|Chance meracuni penyerang
-Safeguard|Ultimate|2|Chance dapat damage resistance saat bertahan
-Trickster|Elite|8|Chance teleport ke belakang musuh saat kena hit
-Glowing|Simple|1|Night vision permanen (helm)
-Aquatic|Simple|1|Bisa napas di dalam air (helm)
-Implants|Ultimate|3|Chance isi lapar tiap beberapa detik (helm)
-Springs|Elite|3|Jump boost (boots)
-Gears|Legendary|3|Tambah speed (boots)
-Jelly Legs|Ultimate|3|Chance tidak kena fall damage (boots)
-Lava Walker|Legendary|1|Bisa jalan di lava (boots)
-Water Walker|Legendary|1|Bisa jalan di air (boots)
-Wings|Legendary|1|Bisa terbang saat dipakai (boots)`],
-['Tools (pickaxe, hoe, dll)',`Telepathy|Unique|4|Blok yang dihancurkan langsung masuk inventory
-Smelting|Simple|3|Chance blok langsung dilebur (pickaxe)
-Vein Miner|Elite|3|Tambang satu urat ore sekaligus (pickaxe)
-Trench|Ultimate|9|Chance hancurkan area 3x3 (pickaxe, sekop)
-Experience|Simple|5|Chance dapat EXP lebih banyak dari ore
-Haste|Fabled|3|Ayunan tool lebih cepat
-Hasten|Simple|3|Chance dapat haste setelah mecah blok
-Unbreakable|Fabled|1|Tool jadi tidak bisa rusak
-Multiplication|Fabled|5|Chance gandakan drop ore (butuh 5 soul)
-Replanter|Unique|1|Tanaman ditanam ulang otomatis saat panen (hoe)
-Planter|Ultimate|3|Tanam bibit area 3x3, shift + klik kanan (hoe)`],
-['Bow & trident, dll',`Explosive|Unique|5|Chance panah meledak (bow)
-Hellfire|Ultimate|5|Panah jadi bola api (bow)
-Sniper|Ultimate|5|Headshot bow damage 2x
-Striker|Ultimate|3|Hujan panah ke musuh (bow)
-Piercing|Ultimate|5|Damage bow lebih besar
-Poseidon|Elite|4|Damage trident lebih besar
-Deadshot|Legendary|5|Headshot trident damage 2x
-Auto Reel|Ultimate|4|Pancingan otomatis ditarik saat ikan nyantol
-Bait|Legendary|3|Chance dapat drop pancingan 2x
-Slingshot|Legendary|3|Meluncur ke udara dengan klik kanan (elytra)
-Momentum|Elite|3|Chance speed boost pakai firework (elytra)`]].map(([n,t])=>[n,t.split('\n')]);
-const dictL=(nm,rows)=>['<i class="tp">'+nm+'</i> = {'].concat(rows.map(([k,v])=>'    '+K(k)+': '+S(v)+','),['}']);
-const joinLines=()=>['<i class="tc"># cara join FrostazSMP</i>'].concat(dictL('server',[['java','luonnotar.arqonara.com:25349'],['bedrock','port 25536']]),['<i class="tp">langkah</i> = [','        '+S('Buka Minecraft, pilih Multiplayer.')+',','        '+S('Pilih Add Server.')+',','        '+S('Isi alamat luonnotar.arqonara.com:25349 (Bedrock: alamat sama, port 25536).')+',','        '+S('Simpan, terus klik Join Server.')+',',']']);
-const enchIntro=()=>['<i class="tc"># AdvancedEnchantments: plugin enchant custom, enchant-nya dipasang lewat buku ke item.</i>','<i class="tc"># Buku bisa didapat dari /enchanter, loot, trade villager, atau drop mob (sesuai setting server).</i>','<i class="tc"># Rarity: Simple, Unique, Elite, Ultimate, Legendary, Fabled (makin ke kanan makin langka).</i>','<i class="tc"># Ini sebagian enchant bawaan. Daftar lengkap: /ce list</i>','Pilih kategori:'].concat(EN.map((x,i)=>'<i class="tk">['+(i+1)+']</i> '+e(x[0])),['<i class="tk">[0]</i> kembali']);
-const cmdLines=()=>['<i class="tc"># perintah /ce (sama dengan /ae dan /e)</i>'].concat(dictL('commands',[['/ce','bantuan plugin AdvancedEnchantments'],['/ce list','daftar semua enchant'],['/ce view <nama>','lihat info detail satu enchant'],['/enchanter','buka menu Enchanter (beli buku enchant)'],['/tinkerer','gabung dua buku enchant jadi level lebih tinggi (alias /tinker)'],['/alchemist','buka menu Alchemist (alias /alchem)']]),['<i class="tc"># khusus admin (butuh permission):</i>'],dictL('admin',[['/ce givebook','kasih buku enchant ke pemain'],['/ce giverandombook','kasih buku enchant acak'],['/aegive','kasih item plugin'],['/ce enchant','pasang enchant ke item'],['/ce unenchant','lepas enchant dari item'],['/ce premade','pasang paket enchant bawaan']]));
-function menuLines(){return ['<i class="tg">=== FROSTAZ SHOP v1.0 ===</i>','Java &amp; Bedrock bisa main! Mulai dari Rp5.000','<i class="tc"># rank tinggi otomatis termasuk benefit rank di bawahnya</i>']
-.concat(D.map((r,i)=>'<i class="tk">['+(i+1)+']</i> '+e(r[0].padEnd(10))+' <i class="ts">'+r[1]+'</i>'),['<i class="tk">[0]</i> keluar','Ketik nomor atau nama rank:'])}
-function dump(r){const[n,p,h,c,m,f,pk,inc]=r;
-return ['<i class="tp">rank</i> = {','    '+K('name')+': '+S(n)+',','    '+K('price')+': '+S(p)+',','    '+K('home')+': '+N(h)+',','    '+K('claim_block')+': '+N(c)+',','    '+K('bonus_money')+': '+N(m)+',','    '+K('fly')+': '+(f?S(f):X)+',','    '+K('perks')+': [']
-.concat(pk.map(x=>'        '+S(x)+','),['    ],','    '+K('includes')+': '+(inc?S(inc):X)+',','}'])}
-function run(t){const raw=t.trim();if(!raw)return;put(lbl.innerHTML+' '+e(raw));hist.push(raw);hi=hist.length;const c=raw.replace(/\s+/g,' ').toLowerCase();
-if(mode=='sh'){
-if(['robot lari','robot','game','python game.py','python3 game.py','./game.py'].includes(c))return game(true);
-if(/^(rank|((sudo )?(python3?|py) |\.\/)?shop(\.py)?)$/.test(c))return seq(['<i class="tc">$ rank</i>','[ ok ] memuat data rank...'],()=>seq(menuLines(),()=>setMode('menu'),30));
-if(c=='join'||c=='cara join')return seq(joinLines(),()=>{});
-if(c=='ce'||c=='/ce'||c=='perintah')return seq(cmdLines(),()=>{});
-if(c=='enchant'||c=='advancedenchantments'||c=='advancedenchan'){ret='sh';return seq(enchIntro(),()=>setMode('ench'))}
-if(c=='ls')return put('rank  game.py  README.txt');
-if(c=='cat readme.txt')return put('FrostazSMP Shop\nJava &amp; Bedrock bisa main, mulai Rp5.000.\nBeli rank lebih tinggi = otomatis dapat semua benefit rank di bawahnya.\nContoh: ETERNAL = VIP sampai CELESTIAL + ETERNAL.\nJalankan: rank');
-if(c=='help')return put('perintah: rank, join, enchant, ce, robot lari, ls, cat README.txt, clear, whoami, pwd, salin pesanan');
-if(c=='clear'){out.innerHTML='';return}
-if(c=='whoami')return put('frostaz');if(c=='pwd')return put('/home/frostaz/shop');
-if(c=='salin pesanan'&&last)return cp(last).then(ok=>put(ok?'<i class="tg">[ ok ] pesanan disalin lagi</i>':'[ gagal ] salin manual dari kotak di atas'));
-if(c.startsWith('sudo'))return put('frostaz is not in the sudoers file. This incident will be reported.');
-return put('bash: '+e(raw.split(' ')[0])+': command not found');}
-if(mode=='menu'){if(['0','q','exit','keluar'].includes(c)){put('<i class="tc">keluar dari rank</i>');return setMode('sh')}
-let i=/^\d+$/.test(c)?+c-1:D.findIndex(r=>r[0].toLowerCase()==c);
-if(!D[i])return put('<i class="tx">ValueError</i>: pilih 1-9 atau nama rank');sel=i;
-return seq(dump(D[i]),()=>{put('Masukkan username Minecraft kamu (atau "batal"):');setMode('user')})}
-if(mode=='ench'){if(['0','q','kembali','exit','keluar'].includes(c)){put('<i class="tc"># kembali</i>');return setMode(ret)}
-const i=/^\d+$/.test(c)?+c-1:EN.findIndex(x=>x[0].toLowerCase().includes(c));
-if(!EN[i])return put('<i class="tx">ValueError</i>: pilih 1-4 atau kembali');
-return seq(['<i class="tc"># '+e(EN[i][0])+'</i>'].concat(dictL('enchants',EN[i][1].map(r=>{const q=r.split('|');return[q[0],'['+q[1]+' | max '+q[2]+'] '+q[3]]}))),()=>{})}
-if(mode=='user'){if(c=='batal'){setMode('menu');return seq(menuLines(),()=>{},30)}
-const r=D[sel];last='Halo admin FrostazSMP, saya mau beli rank '+r[0]+' ('+r[1]+'). Username Minecraft saya: '+raw;const msg=last;
-const url='https://wa.me/6283130768804?text='+encodeURIComponent(msg);window.open(url,'_blank');
-return cp(msg).then(ok=>seq(['<i class="tp">&gt;&gt;&gt;</i> order.send(admin)','<i class="tg">[ ok ] membuka WhatsApp admin...</i>','<a href="'+url+'" target="_blank" rel="noopener">[ klik di sini kalau WhatsApp belum kebuka ]</a>','<div class="msg">'+e(msg)+'</div>',ok?'<i class="tc"># pesanan juga disalin ke clipboard</i>':'','<i class="tc"># ketik rank buat beli lagi</i>'],()=>setMode('sh')))}}
-const panel=$('tm-game');
-function game(o){panel.hidden=!o;if(o)inp.blur();else o
+Poisoned|Elite|4|Chance meracuni peny
